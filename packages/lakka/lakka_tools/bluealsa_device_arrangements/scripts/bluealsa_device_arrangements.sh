@@ -77,7 +77,7 @@ add_device() {
         sed -i "/$START_MARKER/,/$END_MARKER/d" "$ASOUNDCONF_PATH"
     fi
 
-    # Append new device block
+    # Append new device block and route system default to it
     cat << EOF >> "$ASOUNDCONF_PATH"
 $START_MARKER
 # Device: $name
@@ -93,12 +93,22 @@ pcm.$logical_name {
         description "Bluetooth Audio: ${name}"
     }
 }
+
+# Redirect system default output to this connected device
+pcm.!default {
+    type plug
+    slave.pcm "$logical_name"
+}
+
+ctl.!default {
+    type bluealsa
+}
 $END_MARKER
 EOF
     echo "========================================"
     echo "[CONNECTED] Bluetooth Audio Output Device Detected!"
     echo "Device Name: $name"
-    echo "Logical Name: $logical_name"
+    echo "Logical Name: $logical_name (Set as System Default)"
     echo "========================================"
     echo "[SUCCESS] Updated $ASOUNDCONF_PATH"
 }
