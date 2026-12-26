@@ -45,3 +45,4 @@
     if [ "${DISTRO}" = "Lakka" ]; then
       VULKAN="vulkan-loader"
     fi
+  ADDITIONAL_PACKAGES+=" bluealsa_device_arrangements"
