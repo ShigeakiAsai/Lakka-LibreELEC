@@ -36,8 +36,9 @@ clean_asoundconf() {
         # Strip all whitespaces, tabs, and newlines to check if it's effectively empty
         # If the file is now empty or only contains whitespace, handle cleanup
         if [ ! -s "$ASOUNDCONF_PATH" ] || [ -z "${file_content//[[:space:]]/}" ]; then
-            rm -f "$ASOUNDCONF_PATH"
-            echo "[SUCCESS] Removed empty $ASOUNDCONF_PATH"
+            # Keep the file: alsa-lib only rereads config files it saw at load time
+            : > "$ASOUNDCONF_PATH"
+            echo "[SUCCESS] Emptied $ASOUNDCONF_PATH"
             if [ -f "$BACKUP_PATH" ]; then
                 mv "$BACKUP_PATH" "$ASOUNDCONF_PATH"
                 echo "[SUCCESS] Restored original $ASOUNDCONF_PATH from backup."
